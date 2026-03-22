@@ -10,6 +10,7 @@ import Experience from './components/Experience'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Loading from './components/Loading'
+import CyberBackground from './components/CyberBackground'
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
@@ -27,17 +28,21 @@ function App() {
         {isLoading ? (
           <Loading key="loading" />
         ) : (
-          <div className="min-h-screen bg-background text-white">
-            <Navbar />
-            <main>
-              <Hero />
-              <About />
-              <Skills />
-              <Projects />
-              <Experience />
-              <Contact />
-            </main>
-            <Footer />
+          <div className="min-h-screen bg-background text-white relative flex flex-col pt-16">
+            <CyberBackground />
+            {/* The rest of the content sits on top */}
+            <div className="relative z-10 w-full flex-grow">
+              <Navbar />
+              <main className="flex flex-col gap-12 sm:gap-24 mb-24">
+                <Hero />
+                <About />
+                <Skills />
+                <Projects />
+                <Experience />
+                <Contact />
+              </main>
+              <Footer />
+            </div>
           </div>
         )}
       </AnimatePresence>
@@ -46,3 +51,4 @@ function App() {
 }
 
 export default App
+

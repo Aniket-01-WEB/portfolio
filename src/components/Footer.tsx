@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { FaGithub, FaLinkedin, FaTwitter, FaHeart } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa'
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
@@ -26,34 +26,34 @@ const Footer = () => {
   }
 
   return (
-    <footer className="py-12 relative">
-      {/* Top border gradient */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
+    <footer className="py-12 relative overflow-hidden bg-background-secondary border-t border-glass-border">
+      {/* Top border glowing scanline */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent shadow-[0_0_15px_#00F0FF]" />
 
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="grid md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
-          <div>
+          <div className="md:col-span-1">
             <motion.a
               href="#home"
               onClick={(e) => {
                 e.preventDefault()
                 scrollToSection('#home')
               }}
-              className="text-2xl font-bold gradient-text inline-block mb-4"
+              className="text-2xl font-display font-bold gradient-text inline-block mb-4 tracking-wider"
               whileHover={{ scale: 1.05 }}
             >
-              Aniket Dutta
+              A.DUTTA <span className="text-accent/30 font-mono text-sm ml-2">v2.0</span>
             </motion.a>
-            <p className="text-gray-500 text-sm">
-              Building exceptional digital experiences with modern technologies.
+            <p className="text-soft-gray/70 font-mono text-xs leading-relaxed max-w-sm">
+              Architecting the digital frontier. Building resilient, high-performance web applications for a decentralized future.
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2">
+            <h4 className="text-sm font-mono text-white mb-6 tracking-widest uppercase">System Index</h4>
+            <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <a
@@ -62,8 +62,9 @@ const Footer = () => {
                       e.preventDefault()
                       scrollToSection(link.href)
                     }}
-                    className="text-gray-500 hover:text-accent transition-colors text-sm"
+                    className="text-soft-gray/70 hover:text-accent font-mono text-xs uppercase tracking-wider transition-colors inline-block relative group"
                   >
+                    <span className="text-accent/0 group-hover:text-accent/100 mr-2 transition-colors duration-300">{'>'}</span>
                     {link.name}
                   </a>
                 </li>
@@ -73,7 +74,7 @@ const Footer = () => {
 
           {/* Social Links */}
           <div>
-            <h4 className="text-lg font-semibold mb-4">Connect</h4>
+            <h4 className="text-sm font-mono text-white mb-6 tracking-widest uppercase">Network Hubs</h4>
             <div className="flex gap-4">
               {socialLinks.map((social) => (
                 <motion.a
@@ -82,10 +83,10 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.1, y: -3 }}
-                  className="w-10 h-10 glass rounded-lg flex items-center justify-center text-gray-500 hover:text-accent hover:border-accent/50 transition-all"
+                  className="w-10 h-10 border border-glass-border rounded-sm flex items-center justify-center text-soft-gray/70 hover:text-accent hover:border-accent/50 hover:bg-accent/5 transition-all"
                   aria-label={social.label}
                 >
-                  <social.icon size={18} />
+                  <social.icon size={16} />
                 </motion.a>
               ))}
             </div>
@@ -95,11 +96,11 @@ const Footer = () => {
         {/* Bottom */}
         <div className="pt-8 border-t border-glass-border">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-gray-500 text-sm">
-              © {currentYear} Aniket Dutta. All rights reserved.
+            <p className="text-soft-gray/50 font-mono text-[10px] tracking-widest uppercase">
+              // {currentYear} CYBER_PORTFOLIO. ALL PROTOCOLS SECURED.
             </p>
-            <p className="text-gray-500 text-sm flex items-center gap-1">
-              Made with <FaHeart className="text-accent" size={12} /> using React & Tailwind
+            <p className="text-soft-gray/50 font-mono text-[10px] tracking-widest uppercase flex items-center gap-2">
+              INITIATED WITH <span className="w-2 h-2 rounded-full bg-accent" style={{ boxShadow: '0 0 8px #00F0FF' }} /> IN THE VOID
             </p>
           </div>
         </div>

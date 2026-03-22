@@ -1,96 +1,159 @@
 import { motion } from 'framer-motion'
+import TiltCard from './TiltCard'
 
 const About = () => {
   return (
-    <section id="about" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="about" className="py-24 relative overflow-hidden">
+      {/* Background decorations */}
+      <div className="absolute top-0 right-0 w-1/3 h-[600px] bg-gradient-to-b from-neon-violet/5 to-transparent blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-1/4 h-[400px] bg-gradient-to-tr from-accent/5 to-transparent blur-[100px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            About <span className="gradient-text">Me</span>
+          <div className="inline-flex items-center justify-center gap-3 mb-4">
+            <span className="h-px w-8 bg-accent/50" />
+            <span className="text-accent font-mono text-sm tracking-widest uppercase">System.Info</span>
+            <span className="h-px w-8 bg-accent/50" />
+          </div>
+          <h2 className="text-5xl md:text-6xl font-display font-bold mb-6">
+            <span className="text-white">ABOUT</span> <span className="gradient-text glow-text">ENTITY</span>
           </h2>
-          <div className="w-24 h-1 bg-accent mx-auto rounded-full" />
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Image/Visual */}
+        <div className="grid lg:grid-cols-12 gap-12 items-center">
+          {/* Visual Profile Card */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative"
+            className="lg:col-span-5 relative"
           >
-            <div className="relative w-full max-w-md mx-auto aspect-square">
-              {/* Decorative circles */}
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-                className="absolute inset-0 border-2 border-dashed border-accent/30 rounded-full"
-              />
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-                className="absolute inset-8 border-2 border-dashed border-texas-yellow/30 rounded-full"
-              />
-              <div className="absolute inset-0 glass rounded-2xl flex items-center justify-center">
-                <div className="text-center">
-                  <div className="text-6xl mb-4">👨‍💻</div>
-                  <p className="text-gray-400">Creative Developer</p>
+            <TiltCard className="relative w-full aspect-[4/5] mx-auto group">
+              {/* Holographic outer frame */}
+              <div className="absolute -inset-1 bg-gradient-to-r from-accent via-neon-violet to-neon-magenta rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
+              
+              <div className="relative h-full w-full bg-background-secondary rounded-xl border border-glass-border overflow-hidden holographic neon-border">
+                {/* Cyberpunk grid overlay */}
+                <div className="absolute inset-0 opacity-20" style={{
+                  backgroundImage: `linear-gradient(rgba(0, 240, 255, 0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.2) 1px, transparent 1px)`,
+                  backgroundSize: '20px 20px'
+                }} />
+
+                {/* Rotating targeting circles */}
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
+                    className="w-[120%] aspect-square border-2 border-dashed border-accent/20 rounded-full"
+                  />
+                  <motion.div
+                    animate={{ rotate: -360 }}
+                    transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
+                    className="absolute w-[80%] aspect-square border-t-2 border-r-2 border-neon-magenta/30 rounded-full"
+                  />
                 </div>
+
+                {/* Profile content */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center z-10 bg-background/40 backdrop-blur-[2px]">
+                  <div className="w-24 h-24 mb-6 relative">
+                    <div className="absolute inset-0 border-2 border-accent rounded-sm rotate-45 group-hover:rotate-90 transition-transform duration-700" />
+                    <div className="absolute inset-2 border border-neon-violet rounded-sm -rotate-12 group-hover:rotate-0 transition-transform duration-500" />
+                    <div className="absolute inset-0 flex items-center justify-center text-4xl">👨‍💻</div>
+                  </div>
+                  <h3 className="text-2xl font-display font-bold text-white mb-2">Architect</h3>
+                  <p className="text-accent font-mono text-sm">Level: Senior</p>
+                  
+                  {/* Status bars */}
+                  <div className="w-full mt-8 space-y-3">
+                    {['Logic', 'Creativity', 'Coffee'].map((stat, i) => (
+                      <div key={stat} className="w-full">
+                        <div className="flex justify-between text-[10px] font-mono text-soft-gray mb-1 uppercase">
+                          <span>{stat}</span>
+                          <span className="text-accent">99%</span>
+                        </div>
+                        <div className="h-1 bg-dark-gray rounded-full overflow-hidden">
+                          <motion.div
+                            initial={{ width: 0 }}
+                            whileInView={{ width: '99%' }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 1.5, delay: 0.5 + (i * 0.2) }}
+                            className="h-full bg-gradient-to-r from-accent to-neon-violet rounded-full"
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Corner decorative clips */}
+                <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-accent" />
+                <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-accent" />
               </div>
-            </div>
+            </TiltCard>
           </motion.div>
 
-          {/* Content */}
+          {/* Content Description */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.8, delay: 0.4 }}
+            className="lg:col-span-7"
           >
-            <h3 className="text-2xl font-semibold mb-4 text-white">
-              Passionate Developer & Problem Solver
-            </h3>
-            <p className="text-gray-400 leading-relaxed mb-6">
-              I'm a full-stack developer with a passion for building beautiful,
-              functional, and user-centered digital experiences. With a strong
-              foundation in modern web technologies, I specialize in creating
-              responsive, performant, and accessible web applications.
-            </p>
-            <p className="text-gray-400 leading-relaxed mb-8">
-              I believe in writing clean, maintainable code and continuously
-              learning new technologies to stay at the forefront of web development.
-              When I'm not coding, you can find me exploring new design trends
-              or contributing to open-source projects.
-            </p>
+            <div className="glass p-8 md:p-10 rounded-xl relative">
+              {/* Scanline strictly inside content box */}
+              <div className="absolute inset-0 opacity-10 pointer-events-none rounded-xl" style={{
+                background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, #00F0FF 2px, #00F0FF 4px)'
+              }} />
 
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-6">
-              {[
-                { number: '5+', label: 'Years Exp.' },
-                { number: '50+', label: 'Projects' },
-                { number: '30+', label: 'Clients' },
-              ].map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
-                  className="text-center p-4 glass rounded-lg"
-                >
-                  <div className="text-3xl font-bold gradient-text mb-1">
-                    {stat.number}
-                  </div>
-                  <div className="text-sm text-gray-500">{stat.label}</div>
-                </motion.div>
-              ))}
+              <h3 className="text-2xl font-display font-bold mb-6 text-white flex items-center gap-3">
+                <span className="w-2 h-2 bg-neon-magenta shadow-[0_0_10px_#FF006E]" />
+                System Initialization
+              </h3>
+              
+              <div className="space-y-6 text-soft-gray font-mono text-sm leading-relaxed">
+                <p>
+                  <span className="text-accent">{'> '}</span>
+                  I'm a full-stack architect traversing the digital frontier. With a passion for building highly optimized, scalable, and visually arresting applications, I bridge the gap between complex logic and seamless user interfaces.
+                </p>
+                <p>
+                  <span className="text-accent">{'> '}</span>
+                  My tech stack is forged in modern web standards. I believe in writing code that is not only functional but maintainable and extensible. When I'm not compiled in the matrix, I'm exploring new UI paradigms and optimizing rendering pipelines.
+                </p>
+              </div>
+
+              {/* Data Blocks */}
+              <div className="grid grid-cols-3 gap-4 mt-10">
+                {[
+                  { number: '5+', label: 'Cycles Exp.' },
+                  { number: '50+', label: 'Deployments' },
+                  { number: '30+', label: 'Networks' },
+                ].map((stat, index) => (
+                  <motion.div
+                    key={stat.label}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
+                    className="group relative bg-dark-gray/50 border border-glass-border p-4 rounded-lg overflow-hidden"
+                  >
+                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-accent/20 group-hover:bg-accent transition-colors" />
+                    <div className="text-2xl md:text-3xl font-display font-bold text-white group-hover:text-accent transition-colors mb-1 drop-shadow-[0_0_5px_rgba(0,240,255,0.5)]">
+                      {stat.number}
+                    </div>
+                    <div className="text-[10px] uppercase tracking-wider font-mono text-soft-gray group-hover:text-white transition-colors">
+                      {stat.label}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>

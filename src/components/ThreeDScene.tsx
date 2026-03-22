@@ -167,7 +167,7 @@ function MouseParticles() {
       </bufferGeometry>
       <pointsMaterial
         size={0.05}
-        color="#FEF580"
+        color="#00F0FF"
         transparent
         opacity={0.8}
         sizeAttenuation
@@ -182,31 +182,31 @@ function Scene() {
     <>
       {/* Ambient and point lights */}
       <ambientLight intensity={0.3} />
-      <pointLight position={[10, 10, 10]} intensity={1} color="#FEF580" />
-      <pointLight position={[-10, -10, -10]} intensity={0.5} color="#6366f1" />
+      <pointLight position={[10, 10, 10]} intensity={1} color="#00F0FF" />
+      <pointLight position={[-10, -10, -10]} intensity={0.5} color="#8B5CF6" />
       <spotLight 
         position={[0, 10, 0]} 
         angle={0.3} 
         penumbra={1} 
         intensity={1} 
-        color="#FEF580"
+        color="#00F0FF"
       />
 
-      {/* 3D Geometric Shapes */}
-      <AnimatedCube position={[-3, 1, -2]} color="#FEF580" scale={0.6} />
-      <AnimatedCube position={[3.5, -1, -3]} color="#6366f1" scale={0.5} />
+      {/* 3D Geometric Shapes matching the new palette */}
+      <AnimatedCube position={[-3, 1, -2]} color="#00F0FF" scale={0.6} />
+      <AnimatedCube position={[3.5, -1, -3]} color="#8B5CF6" scale={0.5} />
       
-      <AnimatedSphere position={[2, 2, -4]} color="#ec4899" scale={0.7} />
-      <AnimatedSphere position={[-2.5, -2, -2]} color="#14b8a6" scale={0.5} />
+      <AnimatedSphere position={[2, 2, -4]} color="#FF006E" scale={0.7} />
+      <AnimatedSphere position={[-2.5, -2, -2]} color="#39FF14" scale={0.5} />
       
-      <AnimatedTorus position={[3, 0, -5]} color="#f59e0b" scale={0.6} />
-      <AnimatedTorus position={[-3.5, 1.5, -3]} color="#8b5cf6" scale={0.5} />
+      <AnimatedTorus position={[3, 0, -5]} color="#00F0FF" scale={0.6} />
+      <AnimatedTorus position={[-3.5, 1.5, -3]} color="#8B5CF6" scale={0.5} />
       
-      <AnimatedOctahedron position={[0, -2.5, -4]} color="#ef4444" scale={0.6} />
-      <AnimatedOctahedron position={[-1.5, 2.5, -3]} color="#22c55e" scale={0.4} />
+      <AnimatedOctahedron position={[0, -2.5, -4]} color="#FF006E" scale={0.6} />
+      <AnimatedOctahedron position={[-1.5, 2.5, -3]} color="#39FF14" scale={0.4} />
       
-      <AnimatedIcosahedron position={[2.5, -2, -2]} color="#06b6d4" scale={0.5} />
-      <AnimatedIcosahedron position={[-3, -0.5, -4]} color="#f97316" scale={0.4} />
+      <AnimatedIcosahedron position={[2.5, -2, -2]} color="#00F0FF" scale={0.5} />
+      <AnimatedIcosahedron position={[-3, -0.5, -4]} color="#8B5CF6" scale={0.4} />
 
       {/* Sparkles */}
       <Sparkles 
@@ -214,7 +214,7 @@ function Scene() {
         scale={10} 
         size={2} 
         speed={0.4} 
-        color="#FEF580"
+        color="#00F0FF"
       />
 
       {/* Mouse reactive particles */}

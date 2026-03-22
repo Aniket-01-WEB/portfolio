@@ -129,12 +129,12 @@ const Hero = () => {
             whileTap={{ scale: 0.95 }}
             className="group relative px-8 py-3.5 font-mono text-sm uppercase tracking-wider text-background font-semibold rounded-sm overflow-hidden"
             style={{
-              background: 'linear-gradient(135deg, #00F0FF, #8B5CF6)',
+              background: 'linear-gradient(135deg, #00F0FF 0%, #8B5CF6 50%, #FF006E 100%)',
               boxShadow: '0 0 20px rgba(0,240,255,0.3), 0 0 40px rgba(0,240,255,0.1)',
             }}
           >
             <span className="relative z-10">View Projects</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-neon-violet to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute inset-0 bg-gradient-to-r from-neon-magenta via-neon-violet to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </motion.button>
           <motion.button
             onClick={scrollToContact}

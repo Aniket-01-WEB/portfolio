@@ -88,7 +88,7 @@ const ActionBackground = () => {
             opacity: [0.08, 0.15, 0.08],
           }}
           transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-[200px] -left-[200px] w-[700px] h-[700px] bg-gradient-to-r from-accent/20 to-neon-violet/10 rounded-full blur-[150px]"
+          className="absolute -top-[200px] -left-[200px] w-[700px] h-[700px] bg-gradient-to-r from-accent/20 via-neon-violet/10 to-transparent rounded-full blur-[150px]"
         />
 
         <motion.div
@@ -98,7 +98,7 @@ const ActionBackground = () => {
             opacity: [0.06, 0.12, 0.06],
           }}
           transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -bottom-[200px] -right-[200px] w-[600px] h-[600px] bg-gradient-to-l from-neon-violet/15 to-neon-magenta/10 rounded-full blur-[130px]"
+          className="absolute -bottom-[200px] -right-[200px] w-[600px] h-[600px] bg-gradient-to-l from-neon-magenta/15 via-neon-violet/10 to-transparent rounded-full blur-[130px]"
         />
 
         <motion.div
@@ -107,7 +107,7 @@ const ActionBackground = () => {
             opacity: [0.04, 0.08, 0.04],
           }}
           transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-gradient-to-r from-accent/10 to-neon-green/5 rounded-full blur-[100px]"
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-gradient-to-r from-accent/10 via-neon-violet/5 to-neon-magenta/5 rounded-full blur-[100px]"
         />
       </motion.div>
 
