@@ -6,7 +6,7 @@ const ActionBackground = () => {
   const mouseY = useMotionValue(0)
   const { scrollY } = useScroll()
 
-  const springConfig = { damping: 30, stiffness: 120 }
+  const springConfig = { damping: 50, stiffness: 80, mass: 1.2 }
   const springX = useSpring(mouseX, springConfig)
   const springY = useSpring(mouseY, springConfig)
 
@@ -84,30 +84,30 @@ const ActionBackground = () => {
         <motion.div
           style={{ y: orb1Y }}
           animate={{
-            scale: [1, 1.4, 1],
-            opacity: [0.08, 0.15, 0.08],
+            scale: [1, 1.25, 1],
+            opacity: [0.08, 0.14, 0.08],
           }}
-          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-[200px] -left-[200px] w-[700px] h-[700px] bg-gradient-to-r from-accent/20 via-neon-violet/10 to-transparent rounded-full blur-[150px]"
+          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -top-[200px] -left-[200px] w-[700px] h-[700px] bg-gradient-to-r from-accent/20 via-neon-violet/10 to-transparent rounded-full blur-[150px] will-change-transform"
         />
 
         <motion.div
           style={{ y: orb2Y }}
           animate={{
-            scale: [1.3, 1, 1.3],
-            opacity: [0.06, 0.12, 0.06],
+            scale: [1.2, 1, 1.2],
+            opacity: [0.06, 0.11, 0.06],
           }}
-          transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -bottom-[200px] -right-[200px] w-[600px] h-[600px] bg-gradient-to-l from-neon-magenta/15 via-neon-violet/10 to-transparent rounded-full blur-[130px]"
+          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -bottom-[200px] -right-[200px] w-[600px] h-[600px] bg-gradient-to-l from-neon-magenta/15 via-neon-violet/10 to-transparent rounded-full blur-[130px] will-change-transform"
         />
 
         <motion.div
           animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.04, 0.08, 0.04],
+            scale: [1, 1.15, 1],
+            opacity: [0.04, 0.07, 0.04],
           }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-gradient-to-r from-accent/10 via-neon-violet/5 to-neon-magenta/5 rounded-full blur-[100px]"
+          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-gradient-to-r from-accent/10 via-neon-violet/5 to-neon-magenta/5 rounded-full blur-[100px] will-change-transform"
         />
       </motion.div>
 
@@ -116,8 +116,8 @@ const ActionBackground = () => {
         <motion.div
           key={star.id}
           animate={{
-            opacity: [0.2, 0.8, 0.2],
-            scale: [1, 1.3, 1],
+            opacity: [0.15, 0.7, 0.15],
+            scale: [1, 1.15, 1],
           }}
           transition={{
             duration: star.duration,
@@ -141,7 +141,7 @@ const ActionBackground = () => {
           key={stream.id}
           animate={{
             y: ['-10%', '110%'],
-            opacity: [0, 0.6, 0.6, 0],
+            opacity: [0, 0.4, 0.4, 0],
           }}
           transition={{
             duration: stream.duration,

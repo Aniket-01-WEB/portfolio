@@ -48,7 +48,7 @@ const Navbar = () => {
       <motion.div
         initial={{ y: -100, x: '-50%' }}
         animate={{ y: 0, x: '-50%' }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed top-4 left-1/2 z-50 w-[95%] max-w-5xl rounded-full p-[1px] transition-all duration-500`}
         style={{
           background: 'linear-gradient(90deg, #00F0FF 0%, #8B5CF6 50%, #FF006E 100%)',
@@ -90,7 +90,7 @@ const Navbar = () => {
                     ? 'text-white'
                     : 'text-soft-gray hover:text-white'
                 }`}
-                whileHover={{ y: -2 }}
+                whileHover={{ y: -2, transition: { type: 'spring', stiffness: 400, damping: 15 } }}
               >
                 {link.name}
                 {activeSection === link.href && (
@@ -100,6 +100,7 @@ const Navbar = () => {
                     style={{ 
                       background: 'linear-gradient(90deg, #00F0FF, #8B5CF6, #FF006E)',
                     }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                   />
                 )}
               </motion.a>
@@ -120,7 +121,7 @@ const Navbar = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`text-soft-gray transition-colors duration-300 ${social.color}`}
-                  whileHover={{ scale: 1.15, y: -2 }}
+                  whileHover={{ scale: 1.15, y: -2, transition: { type: 'spring', stiffness: 400, damping: 15 } }}
                 >
                   <social.icon size={16} />
                 </motion.a>
@@ -147,7 +148,7 @@ const Navbar = () => {
             initial={{ opacity: 0, y: -20, scale: 0.95, x: '-50%' }}
             animate={{ opacity: 1, y: 0, scale: 1, x: '-50%' }}
             exit={{ opacity: 0, y: -20, scale: 0.95, x: '-50%' }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="fixed top-24 left-1/2 z-40 w-[90%] max-w-sm rounded-2xl md:hidden p-[1px] shadow-[0_10px_40px_rgba(0,0,0,0.6)]"
             style={{
               background: 'linear-gradient(135deg, #00F0FF 0%, #8B5CF6 50%, #FF006E 100%)',

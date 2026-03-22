@@ -1,7 +1,14 @@
 import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import { motion, type Transition } from 'framer-motion'
 import { FaArrowDown, FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa'
 import ActionBackground from './ActionBackground'
+
+/** Shared smooth entrance transition */
+const smoothUp = (delay = 0): Transition => ({
+  duration: 1,
+  delay,
+  ease: [0.16, 1, 0.3, 1], // easeOutExpo
+})
 
 const Hero = () => {
   const [text, setText] = useState('')
@@ -17,7 +24,7 @@ const Hero = () => {
       } else {
         clearInterval(timer)
       }
-    }, 80)
+    }, 65)
     return () => clearInterval(timer)
   }, [])
 
@@ -54,9 +61,9 @@ const Hero = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
         {/* Status badge */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={smoothUp(0.15)}
           className="mb-6"
         >
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono tracking-wider uppercase border border-accent/20 text-accent/80 bg-accent/5">
@@ -72,9 +79,9 @@ const Hero = () => {
 
         {/* Greeting */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
+          initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={smoothUp(0.25)}
           className="mb-3"
         >
           <span className="text-soft-gray text-sm font-mono tracking-[0.2em] uppercase">
@@ -84,9 +91,9 @@ const Hero = () => {
 
         {/* Name with glitch effect */}
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={smoothUp(0.35)}
           className="text-5xl md:text-8xl font-display font-bold mb-4 tracking-wider"
         >
           <span className="gradient-text glow-text">Aniket Dutta</span>
@@ -94,9 +101,9 @@ const Hero = () => {
 
         {/* Typewriter role */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
+          initial={{ opacity: 0, y: 25, filter: 'blur(6px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={smoothUp(0.5)}
           className="text-lg md:text-2xl mb-8 font-mono flex items-center justify-center gap-1"
         >
           <span className="text-accent/40">{'<'}</span>
@@ -107,9 +114,9 @@ const Hero = () => {
 
         {/* Description */}
         <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={smoothUp(0.6)}
           className="text-soft-gray/70 max-w-xl mx-auto mb-12 text-sm leading-relaxed"
         >
           I architect exceptional digital experiences with cutting-edge technologies.
@@ -118,15 +125,15 @@ const Hero = () => {
 
         {/* CTA Buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
+          initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={smoothUp(0.72)}
           className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-14"
         >
           <motion.button
             onClick={scrollToProjects}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.06, transition: { type: 'spring', stiffness: 400, damping: 15 } }}
+            whileTap={{ scale: 0.97 }}
             className="group relative px-8 py-3.5 font-mono text-sm uppercase tracking-wider text-background font-semibold rounded-sm overflow-hidden"
             style={{
               background: 'linear-gradient(135deg, #00F0FF 0%, #8B5CF6 50%, #FF006E 100%)',
@@ -138,8 +145,8 @@ const Hero = () => {
           </motion.button>
           <motion.button
             onClick={scrollToContact}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.06, transition: { type: 'spring', stiffness: 400, damping: 15 } }}
+            whileTap={{ scale: 0.97 }}
             className="px-8 py-3.5 font-mono text-sm uppercase tracking-wider border border-accent/30 text-accent rounded-sm hover:bg-accent/5 hover:border-accent/60 transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,240,255,0.1)]"
           >
             Contact Me
@@ -148,9 +155,9 @@ const Hero = () => {
 
         {/* Social Links */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1 }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={smoothUp(0.85)}
           className="flex justify-center gap-6"
         >
           {[
@@ -163,7 +170,7 @@ const Hero = () => {
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.2, y: -3 }}
+              whileHover={{ scale: 1.25, y: -4, transition: { type: 'spring', stiffness: 300, damping: 12 } }}
               className="text-soft-gray/50 hover:text-accent transition-all duration-300 text-xl hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.5)]"
               aria-label={social.label}
             >
@@ -176,12 +183,12 @@ const Hero = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
+          transition={smoothUp(1.1)}
           className="absolute bottom-10 left-1/2 -translate-x-1/2"
         >
           <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
             className="flex flex-col items-center gap-2"
           >
             <span className="text-accent/30 text-[10px] font-mono uppercase tracking-widest">Scroll</span>
