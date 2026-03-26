@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { HiMenuAlt4, HiX } from 'react-icons/hi'
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope } from 'react-icons/fa'
 
 const navLinks = [
   { name: 'Home', href: '#home' },
@@ -68,11 +68,32 @@ const Navbar = () => {
               e.preventDefault()
               scrollToSection('#home')
             }}
-            className="text-xl flex items-baseline font-display font-bold tracking-wider"
+            className="flex items-center gap-3"
             whileHover={{ scale: 1.05 }}
           >
-            <span className="gradient-text">AD</span>
-            <span className="text-accent/30 font-mono text-[10px] ml-1.5 uppercase tracking-widest hidden sm:inline-block">system_v2</span>
+            <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-xl flex items-center justify-center p-1 bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_0_15px_rgba(0,240,255,0.15)] group">
+              {/* Fallback glow */}
+              <div className="absolute inset-0 rounded-xl bg-gradient-to-tr from-accent/20 to-neon-violet/20 opacity-0 group-hover:opacity-100 transition-opacity blur-md" />
+              <img 
+                src="/Gemini_Generated_Image_ibofwkibofwkibof.png" 
+                alt="TD Logo" 
+                className="w-full h-full object-contain relative z-10"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                  const parent = e.currentTarget.parentElement;
+                  if (parent) {
+                    const span = document.createElement('span');
+                    span.className = 'gradient-text font-display font-bold text-xl relative z-10';
+                    span.innerText = 'TD';
+                    parent.appendChild(span);
+                  }
+                }}
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-white font-display font-bold tracking-wider text-lg hidden sm:block">Tech<span className="gradient-text">Dev</span></span>
+              <span className="text-accent/50 font-mono text-[9px] uppercase tracking-[0.2em] hidden sm:block">system_v2</span>
+            </div>
           </motion.a>
 
           {/* Desktop Navigation */}
@@ -111,9 +132,10 @@ const Navbar = () => {
           <div className="flex items-center gap-4">
             <div className="hidden md:flex items-center gap-4 pl-4 border-l border-glass-border">
               {[
-                { icon: FaGithub, href: 'https://github.com', color: 'hover:text-accent' },
-                { icon: FaLinkedin, href: 'https://linkedin.com', color: 'hover:text-neon-violet' },
+                { icon: FaGithub, href: 'https://github.com/Aniket-01-WEB/portfolio', color: 'hover:text-accent' },
+                { icon: FaLinkedin, href: 'https://www.linkedin.com/in/aniket-dutta-746ba43a3', color: 'hover:text-neon-violet' },
                 { icon: FaTwitter, href: 'https://twitter.com', color: 'hover:text-neon-magenta' },
+                { icon: FaEnvelope, href: 'mailto:aniketdutta076@gmail.com', color: 'hover:text-accent' },
               ].map((social, i) => (
                 <motion.a
                   key={i}
@@ -174,10 +196,13 @@ const Navbar = () => {
                 </a>
               ))}
               <div className="flex gap-6 mt-6 pt-6 w-full justify-center border-t border-glass-border">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-soft-gray hover:text-accent transition-colors">
+                <a href="mailto:aniketdutta076@gmail.com" className="text-soft-gray hover:text-accent transition-colors">
+                  <FaEnvelope size={22} />
+                </a>
+                <a href="https://github.com/Aniket-01-WEB/portfolio" target="_blank" rel="noopener noreferrer" className="text-soft-gray hover:text-accent transition-colors">
                   <FaGithub size={22} />
                 </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-soft-gray hover:text-neon-violet transition-colors">
+                <a href="https://www.linkedin.com/in/aniket-dutta-746ba43a3" target="_blank" rel="noopener noreferrer" className="text-soft-gray hover:text-neon-violet transition-colors">
                   <FaLinkedin size={22} />
                 </a>
                 <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-soft-gray hover:text-neon-magenta transition-colors">

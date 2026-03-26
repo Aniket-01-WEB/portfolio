@@ -46,16 +46,47 @@ const Contact = () => {
     if (!validateForm()) return
 
     setIsSubmitting(true)
+    setSubmitStatus('idle')
 
-    // Simulate form submission
-    setTimeout(() => {
+    try {
+      // Step 1: Get a free Access Key from https://web3forms.com/#generate-key
+      // Step 2: Paste it below!
+      const ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE' 
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          subject: 'NEW_PORTFOLIO_MESSAGE',
+          from_name: 'Portfolio Portal',
+          replyto: formData.email, // This allows you to reply directly to the sender
+        }),
+      })
+
+      const result = await response.json()
+
+      if (result.success) {
+        setSubmitStatus('success')
+        setFormData({ name: '', email: '', message: '' })
+      } else {
+        setSubmitStatus('error')
+        console.error('Submission failed:', result.message)
+      }
+    } catch (error) {
+      setSubmitStatus('error')
+      console.error('Error submitting form:', error)
+    } finally {
       setIsSubmitting(false)
-      setSubmitStatus('success')
-      setFormData({ name: '', email: '', message: '' })
-
-      // Reset status after 3 seconds
-      setTimeout(() => setSubmitStatus('idle'), 3000)
-    }, 1500)
+      // Reset status after 5 seconds to allow UI to breathe
+      setTimeout(() => setSubmitStatus('idle'), 5000)
+    }
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -106,9 +137,9 @@ const Contact = () => {
 
             <div className="space-y-6">
               {[
-                { icon: FaEnvelope, label: 'SECURE_COMMS', value: 'aniket.dutta@cyber.net', href: 'mailto:aniket.dutta@cyber.net' },
-                { icon: FaPhone, label: 'VOICE_LINK', value: '+1 (555) 777-9999', href: 'tel:+15557779999' },
-                { icon: FaMapMarkerAlt, label: 'COORDINATES', value: 'Neo-Tokyo Sector 5', href: null },
+                { icon: FaEnvelope, label: 'SECURE_COMMS', value: 'aniketdutta076@gmail.com', href: 'mailto:aniketdutta076@gmail.com' },
+                { icon: FaPhone, label: 'VOICE_LINK', value: '8918881285', href: 'tel:8918881285' },
+                { icon: FaMapMarkerAlt, label: 'COORDINATES', value: 'kolkata 700126', href: null },
               ].map((item) => (
                 <motion.div
                   key={item.label}
@@ -138,8 +169,8 @@ const Contact = () => {
               <p className="text-soft-gray/50 font-mono text-[10px] uppercase tracking-widest mb-6">Available Networks</p>
               <div className="flex gap-4">
                 {[
-                  { icon: FaGithub, href: 'https://github.com', label: 'GitHub' },
-                  { icon: FaLinkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
+                  { icon: FaGithub, href: 'https://github.com/Aniket-01-WEB/portfolio', label: 'GitHub' },
+                  { icon: FaLinkedin, href: 'https://www.linkedin.com/in/aniket-dutta-746ba43a3', label: 'LinkedIn' },
                   { icon: FaTwitter, href: 'https://twitter.com', label: 'Twitter' },
                 ].map((social) => (
                   <motion.a

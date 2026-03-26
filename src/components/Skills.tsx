@@ -30,18 +30,37 @@ const skills: Skill[] = [
 
 const categories = ['Frontend', 'Backend', 'Core']
 
-/** Secondary protocol tech names rendered as hexagonal tiles */
-const hexSkills = [
-  'GraphQL', 'Redis', 'Kubernetes', 'CI/CD', 'Jest',
-  'Webpack', 'REST APIs', 'WebSockets', 'UI/UX Design', 'Three.js',
+/** Secondary protocol orbs matched to reference clusters */
+const orbSkills = [
+  // Far left top
+  { name: 'GraphQL', icon: '◇', x: 2, y: 5, size: 240, delay: 0 },
+  // Left middle
+  { name: 'Webpack', icon: '⬢', x: 18, y: 45, size: 200, delay: 0.35 },
+  // Far left bottom
+  { name: 'Jest', icon: '✦', x: 5, y: 80, size: 190, delay: 0.28 },
+  
+  // Center top-left
+  { name: 'Redis', icon: '⬡', x: 28, y: 20, size: 215, delay: 0.08 },
+  
+  // Center triangle cluster (overlapping)
+  { name: 'Kubernetes', icon: '⎈', x: 48, y: 5, size: 225, delay: 0.15 },
+  { name: 'REST APIs', icon: '⟨/⟩', x: 38, y: 75, size: 215, delay: 0.42 },
+  { name: 'WebSockets', icon: '⇌', x: 53, y: 50, size: 215, delay: 0.48 },
+  
+  // Right top-left
+  { name: 'CvCO', icon: '◎', x: 68, y: 20, size: 215, delay: 0.55 },
+  // Far right top
+  { name: 'Jest', icon: '⚡', x: 82, y: 5, size: 200, delay: 0.22 },
+  
+  // Right middle
+  { name: 'UI/UX Design', icon: '○', x: 74, y: 85, size: 190, delay: 0.6 },
+  
+  // Far right bottom
+  { name: 'Three.js', icon: '△', x: 84, y: 55, size: 215, delay: 0.6 },
 ]
 
-/** Split into two rows for honeycomb pattern */
-const hexRow1 = hexSkills.slice(0, 5)
-const hexRow2 = hexSkills.slice(5)
-
 const Skills = () => {
-  const mouse = useMouseParallax(0.06)
+  const mouse = useMouseParallax(0.04)
 
   return (
     <section id="skills" className="py-24 relative overflow-hidden">
@@ -138,68 +157,80 @@ const Skills = () => {
           ))}
         </div>
 
-        {/* ── Hexagonal Honeycomb Grid ─────────────────────────── */}
+        {/* ── Holographic Glass Orbs ──────────────────────────────── */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-16 text-center"
+          className="mt-20 text-center"
         >
-          <p className="text-soft-gray font-mono text-sm mb-10 uppercase tracking-widest">
+          <p className="text-soft-gray font-mono text-sm mb-6 uppercase tracking-widest">
             Secondary Protocols
           </p>
 
-          {/* Parallax-tilt container */}
+          {/* Orb field container with parallax */}
           <div
-            className="hex-grid max-w-3xl mx-auto py-4"
+            className="relative w-full mx-auto overflow-visible"
             style={{
-              transform: `rotateX(${mouse.y * -12}deg) rotateY(${mouse.x * 12}deg)`,
-              transition: 'transform 0.25s ease-out',
+              height: '1000px',
+              perspective: '1200px',
             }}
           >
-            {/* Row 1 — 5 hexagons */}
-            <div className="hex-row">
-              {hexRow1.map((skill, index) => (
+            <div
+              className="absolute inset-0"
+              style={{
+                transform: `rotateX(${mouse.y * -6}deg) rotateY(${mouse.x * 6}deg)`,
+                transition: 'transform 0.3s ease-out',
+                transformStyle: 'preserve-3d',
+              }}
+            >
+              {orbSkills.map((orb, index) => (
                 <motion.div
-                  key={skill}
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
+                  key={orb.name}
+                  initial={{ opacity: 0, scale: 0, y: 40 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
                     type: 'spring',
-                    stiffness: 120,
+                    stiffness: 100,
                     damping: 14,
-                    delay: index * 0.08,
+                    delay: orb.delay,
                   }}
-                  className="hex-tile bg-gradient-to-br from-accent via-neon-violet to-neon-magenta"
+                  className="absolute glass-orb"
+                  style={{
+                    left: `${orb.x}%`,
+                    top: `${orb.y}%`,
+                    width: orb.size,
+                    height: orb.size,
+                    transform: `translateZ(${(index % 3) * 15}px)`,
+                    animationDelay: `${index * 0.4}s`,
+                  }}
                 >
-                  <span className="font-display tracking-wider px-2 drop-shadow-[0_0_6px_rgba(0,240,255,0.6)]">
-                    {skill}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
+                  {/* Outer glowing aura */}
+                  <div className="orb-aura" />
 
-            {/* Row 2 — 5 hexagons, offset for honeycomb */}
-            <div className="hex-row">
-              {hexRow2.map((skill, index) => (
-                <motion.div
-                  key={skill}
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    type: 'spring',
-                    stiffness: 120,
-                    damping: 14,
-                    delay: 0.4 + index * 0.08,
-                  }}
-                  className="hex-tile bg-gradient-to-br from-accent via-neon-violet to-neon-magenta"
-                >
-                  <span className="font-display tracking-wider px-2 drop-shadow-[0_0_6px_rgba(0,240,255,0.6)]">
-                    {skill}
-                  </span>
+                  {/* Glass sphere body */}
+                  <div className="orb-body">
+                    {/* Holographic shimmer layers */}
+                    <div className="orb-shimmer" />
+                    <div className="orb-shimmer-2" />
+
+                    {/* Concentric orbital rings matched to reference */}
+                    <div className="orb-ring orb-ring-plasma" />
+                    <div className="orb-ring orb-ring-outer-1" />
+                    <div className="orb-ring orb-ring-outer-2" />
+                    <div className="orb-ring orb-ring-outer-3" />
+
+                    {/* Specular highlight */}
+                    <div className="orb-specular" />
+
+                    {/* Icon + Label */}
+                    <div className="orb-content">
+                      <span className="orb-icon">{orb.icon}</span>
+                      <span className="orb-label">{orb.name}</span>
+                    </div>
+                  </div>
                 </motion.div>
               ))}
             </div>
@@ -211,4 +242,3 @@ const Skills = () => {
 }
 
 export default Skills
-

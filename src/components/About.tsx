@@ -85,40 +85,20 @@ const About = () => {
                 >
                   {/* 3D Diamond icon — highest Z layer */}
                   <div
-                    className="w-28 h-28 mb-6 relative"
+                    className="w-56 h-56 mb-6 relative"
                     style={{ transform: 'translateZ(60px)', transformStyle: 'preserve-3d' }}
                   >
-                    {/* Outer diamond — rotates in 3D */}
+                    {/* 3D Floating image — enlarged */}
                     <motion.div
-                      animate={{ rotateZ: [45, 135, 45] }}
-                      transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-                      className="absolute inset-0 border-2 border-accent rounded-sm"
-                      style={{
-                        transform: 'rotateX(15deg) rotateY(-10deg) rotateZ(45deg)',
-                        boxShadow: '0 0 15px rgba(0,240,255,0.4), inset 0 0 10px rgba(0,240,255,0.1)',
-                      }}
-                    />
-                    {/* Inner diamond — counter-rotates */}
-                    <motion.div
-                      animate={{ rotateZ: [-12, 12, -12] }}
-                      transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                      className="absolute inset-2 border border-neon-violet rounded-sm"
-                      style={{
-                        transform: 'rotateX(-10deg) rotateY(8deg) rotateZ(-12deg)',
-                        boxShadow: '0 0 12px rgba(139,92,246,0.3)',
-                      }}
-                    />
-                    {/* 3D Floating emoji */}
-                    <motion.div
-                      animate={{ y: [-4, 4, -4] }}
-                      transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                      className="absolute inset-0 flex items-center justify-center text-5xl"
+                      animate={{ y: [-12, 12, -12] }}
+                      transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                      className="absolute inset-0 flex items-center justify-center"
                       style={{
                         transform: 'translateZ(20px)',
-                        filter: 'drop-shadow(0 8px 12px rgba(0,0,0,0.6))',
+                        filter: 'drop-shadow(0 15px 25px rgba(0,0,0,0.6))',
                       }}
                     >
-                      👨‍💻
+                      <img src="/weblo.png" alt="Developer Avatar" className="w-full h-full object-contain drop-shadow-[0_0_20px_rgba(0,240,255,0.4)]" />
                     </motion.div>
                   </div>
 
@@ -200,9 +180,9 @@ const About = () => {
               {/* Data Blocks */}
               <div className="grid grid-cols-3 gap-4 mt-10">
                 {[
-                  { number: '5+', label: 'Cycles Exp.' },
-                  { number: '50+', label: 'Deployments' },
-                  { number: '30+', label: 'Networks' },
+                  { number: '2+', label: 'Cycles Exp.' },
+                  { number: '5+', label: 'Deployments' },
+                  { number: '20+', label: 'Networks' },
                 ].map((stat, index) => (
                   <motion.div
                     key={stat.label}

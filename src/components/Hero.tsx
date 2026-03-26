@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, type Transition } from 'framer-motion'
-import { FaArrowDown, FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa'
+import { FaArrowDown, FaGithub, FaLinkedin, FaTwitter, FaEnvelope } from 'react-icons/fa'
 import ActionBackground from './ActionBackground'
 
 /** Shared smooth entrance transition */
@@ -161,9 +161,10 @@ const Hero = () => {
           className="flex justify-center gap-6"
         >
           {[
-            { icon: FaGithub, href: 'https://github.com', label: 'GitHub' },
-            { icon: FaLinkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
+            { icon: FaGithub, href: 'https://github.com/Aniket-01-WEB/portfolio', label: 'GitHub' },
+            { icon: FaLinkedin, href: 'https://www.linkedin.com/in/aniket-dutta-746ba43a3', label: 'LinkedIn' },
             { icon: FaTwitter, href: 'https://twitter.com', label: 'Twitter' },
+            { icon: FaEnvelope, href: 'mailto:aniketdutta076@gmail.com', label: 'Email' },
           ].map((social) => (
             <motion.a
               key={social.label}
